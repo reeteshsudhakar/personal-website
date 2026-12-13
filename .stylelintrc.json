@@ -1,6 +1,7 @@
 {
   "extends": "stylelint-config-standard-scss",
   "rules": {
+    "lightness-notation": "number",
     "scss/at-rule-no-unknown": [
       true,
       {
