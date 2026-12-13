@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FileText, Calendar, Mail, Instagram } from "lucide-react";
+import { FileText, Calendar, Mail } from "lucide-react";
+import { IconBrandInstagram } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 
 export function ContactButtons() {
@@ -57,7 +58,7 @@ export function ContactButtons() {
                         size="default"
                         className="gap-2 bg-gradient-to-br from-pink-500 to-yellow-500 font-bold text-white hover:opacity-90"
                     >
-                        <Instagram className="size-4" />
+                        <IconBrandInstagram className="size-4" />
                         Instagram
                     </Button>
                 </a>

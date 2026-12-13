@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FileText, Mail, Instagram } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
+import { IconBrandInstagram } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { HeroSection } from "../HeroSection";
 import contactBackground from "@/public/heros/contact-hero-background.png";
@@ -49,7 +50,7 @@ export function ContactHero() {
                         rel="noopener noreferrer"
                         className="no-underline"
                     >
-                        <Instagram className="size-4" />
+                        <IconBrandInstagram className="size-4" />
                         Instagram
                     </a>
                 </Button>
