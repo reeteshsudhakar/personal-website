@@ -1,3 +1,4 @@
+import { socialPreview } from "@/lib/social-preview";
 import PressContainer from "./PressContainer/PressContainer";
 import ArticleCard from "@/components/ArticleCard/ArticleCard";
 import { pressArticles } from "@/lib/constants";
@@ -7,12 +8,12 @@ export const metadata: Metadata = {
     title: "Press",
     description:
         "A compilation of relevant publications, press articles, and media coverage featuring my work and research.",
-    openGraph: {
+    ...socialPreview("press", {
         title: "Press | Reetesh Sudhakar",
         description:
             "A compilation of relevant publications, press articles, and media coverage featuring my work and research.",
         type: "website",
-    },
+    }),
 };
 
 export default function Page() {

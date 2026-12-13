@@ -19,3 +19,7 @@ Required GitHub Actions secrets for Vercel workflows:
 - `VERCEL_TOKEN`
 - `VERCEL_ORG_ID`
 - `VERCEL_PROJECT_ID`
+
+## Photography
+
+[Panorama Chicago](https://commons.wikimedia.org/wiki/File:Panorama_Chicago.jpg) by Bladerunner2019 ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)) shows the skyline from Lake Michigan. It appears in the About section and social previews.
