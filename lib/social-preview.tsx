@@ -1,30 +1,25 @@
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { titles, size } from "@/lib/social-preview";
+import type { Metadata } from "next";
 
-export const dynamic = "force-static";
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-    return Object.keys(titles).map((key) => ({ image: key + ".jpg" }));
-}
-
-const backgrounds: Partial<Record<keyof typeof titles, string>> = {
-    default: "intro-hero-background.jpg",
-    resume: "intro-hero-background.jpg",
-    experience: "chicago.jpg",
-    press: "contact-hero-background.png",
-    quote: "chicago.jpg",
+export const size = { width: 1200, height: 630 };
+const backgrounds: Record<string, string> = {
+    "/": "intro-hero-background.jpg",
+    "/resume": "intro-hero-background.jpg",
+    "/experience": "chicago.jpg",
+    "/press": "contact-hero-background.png",
+    "/quote": "chicago.jpg",
 };
 
-export async function GET(_request: Request, { params }: { params: Promise<{ image: string }> }) {
-    const { image } = await params;
-    const key = image.slice(0, -4) as keyof typeof titles;
-    if (!Object.hasOwn(titles, key)) return new Response(null, { status: 404 });
+export function previewTitle(metadata: Metadata, path: string) {
+    const value = metadata.title;
+    const title = value && typeof value === "object" ? ("absolute" in value ? value.absolute : value.default) : value;
+    return path === "/" || !title ? "Reetesh Sudhakar" : title.replace(/ \| Dev Tools$/, "");
+}
 
-    const title = titles[key];
-    const home = key === "default";
-    const background = backgrounds[key] ?? "working-on-background.png";
+export async function renderPreview(title: string, path: string) {
+    const home = path === "/";
+    const background = backgrounds[path] ?? "working-on-background.png";
     const overlay = new ImageResponse(
         <div
             style={{
@@ -55,14 +50,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ima
                 style={{
                     display: "flex",
                     width: home ? 600 : 840,
-                    fontSize: title.length > 13 && !home ? 88 : 124,
+                    fontSize: home || title.length <= 13 ? 124 : title.length <= 30 ? 88 : 64,
                     fontWeight: 700,
                     letterSpacing: -4,
                     lineHeight: 1.04,
                     marginTop: 28,
                 }}
             >
-                {title}
+                {title.length > 70 ? title.slice(0, 69) + "…" : title}
             </div>
             <div style={{ display: "flex", fontSize: 32, marginTop: 38, color: "#e3ede9" }}>reeteshsudhakar.com</div>
         </div>,
