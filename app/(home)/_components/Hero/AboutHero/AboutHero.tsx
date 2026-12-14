@@ -1,9 +1,9 @@
 import { HeroSection } from "../HeroSection";
-import aboutBackground from "@/public/heros/about-background.png";
+import aboutBackground from "@/public/heros/chicago.jpg";
 
 export function AboutHero() {
     return (
-        <HeroSection image={aboutBackground} imageAlt="">
+        <HeroSection image={aboutBackground} overlayClassName="bg-black/60" imageAlt="">
             <h2 className="px-4 text-center text-[28px] font-extrabold text-white xs:text-left md:text-5xl">
                 A Little Bit About Me
             </h2>
