@@ -22,4 +22,6 @@ The website serves the file at `/resume.pdf` and embeds it at `/resume`. Startin
 
 Use a PR title like `docs(resume): update work experience`. Review the **resume** artifact on the CI run, check line breaks and links, and keep the same conventional title when squashing. A merge to `master` with that title triggers a patch release and production deployment. Other documentation scopes retain the normal release rules.
 
-The shared GitHub action restores the PDF and log using an exact key for the TeX Live release, LaTeX sources and build scripts. On a miss it compiles from the checked-out revision. Every run validates the output before deployment. Preview and production builds use the same action. Older release tags with a tracked PDF can still be deployed manually.
+Native Vercel Git builds compile with a checksum-pinned TinyTeX distribution on Linux x86-64 and reuse unchanged PDFs from the Next.js build cache.
+
+The shared GitHub action restores the PDF and log using an exact key for the same TinyTeX release, LaTeX sources and build scripts. On a miss it compiles from the checked-out revision. Every run validates the output before deployment. Preview and production builds use the same action. Older release tags with a tracked PDF can still be deployed manually.

@@ -15,7 +15,7 @@
 % Typography and spacing
 \AtBeginDocument{\raggedright\fontsize{9}{10.8}\selectfont}
 \setlist[itemize]{leftmargin=1.35em,labelsep=0.55em,topsep=0pt,partopsep=0pt,
-    itemsep=0.7pt,parsep=0pt,label=\textbullet}
+    itemsep=0.7pt,parsep=0pt,label=\ensuremath{\bullet}}
 
 \newcommand{\name}[1]{%
     \hypersetup{pdftitle={#1 - Resume},pdfauthor={#1}}%
