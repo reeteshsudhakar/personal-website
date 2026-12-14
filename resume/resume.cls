@@ -3,6 +3,8 @@
 \LoadClass[letterpaper,10pt]{article}
 \RequirePackage[hmargin=0.5in,vmargin=0.45in]{geometry}
 \RequirePackage{fix-cm}
+% TinyTeX ships scalable Latin Modern glyphs for TS1 symbols such as bullets.
+\DeclareFontFamilySubstitution{TS1}{cmr}{lmr}
 \RequirePackage{microtype}
 \RequirePackage{enumitem}
 \RequirePackage[hidelinks]{hyperref}
@@ -15,7 +17,7 @@
 % Typography and spacing
 \AtBeginDocument{\raggedright\fontsize{9}{10.8}\selectfont}
 \setlist[itemize]{leftmargin=1.35em,labelsep=0.55em,topsep=0pt,partopsep=0pt,
-    itemsep=0.7pt,parsep=0pt,label=\ensuremath{\bullet}}
+    itemsep=0.7pt,parsep=0pt,label=\textbullet}
 
 \newcommand{\name}[1]{%
     \hypersetup{pdftitle={#1 - Resume},pdfauthor={#1}}%
