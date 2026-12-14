@@ -1,4 +1,3 @@
-import ProjectsContainer from "./ProjectsContainer/ProjectsContainer";
 import { ProjectCardsSection } from "@/components/ProjectCard/ProjectCard";
 import { Metadata } from "next";
 
@@ -16,8 +15,9 @@ export const metadata: Metadata = {
 
 export default function Page() {
     return (
-        <ProjectsContainer>
+        <div className="portfolio-page">
+            <h1 className="portfolio-title arrive mb-10">Projects</h1>
             <ProjectCardsSection />
-        </ProjectsContainer>
+        </div>
     );
 }

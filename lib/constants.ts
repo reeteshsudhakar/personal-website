@@ -365,9 +365,6 @@ export const pressArticles = [
     },
 ];
 
-export const projectsPageBlurb =
-    "A big part of how I've grown as a software engineer has been from pursuing projects, whether in an academic or personal setting. The following projects are just random pursuits of mine that I've worked on in my free time or in the classroom, some of which are still a major work-in-progress or private. Feel free to explore below!";
-
 /* Project Data */
 export const projects = [
     // {

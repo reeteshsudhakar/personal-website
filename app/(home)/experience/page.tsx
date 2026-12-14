@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
     return (
-        <div className="flex flex-col items-center justify-center px-4 py-8">
+        <div className="portfolio-page arrive">
             <ExperienceTimeline />
             <SkillsSection />
             <ContactButtons />

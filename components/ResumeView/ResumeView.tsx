@@ -1,43 +1,23 @@
-"use client";
-
-import { useMediaQuery } from "@/lib/use-media-query";
-import { Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
-
-const OPEN_PALETTE_EVENT = "command-palette:open";
-
+import { ArrowUpRight, Download } from "lucide-react";
 export default function ResumeView() {
-    const isLargeScreen = useMediaQuery("(min-width: 48em)");
-
-    const openPalette = () => {
-        window.dispatchEvent(new CustomEvent(OPEN_PALETTE_EVENT));
-    };
-
     return (
-        <>
-            {isLargeScreen ? (
-                <iframe
-                    src="/resume.pdf"
-                    className="absolute bottom-0 left-[220px] right-0 top-0 m-0 h-full w-[calc(100%-220px)] border-0 overflow-hidden p-0"
-                    title="Resume PDF"
-                />
-            ) : (
-                <iframe
-                    src="/resume.pdf"
-                    className="absolute bottom-0 left-0 right-0 top-[60px] m-0 h-full w-full border-0 overflow-hidden p-0"
-                    title="Resume PDF"
-                />
-            )}
-            <Button
-                variant="secondary"
-                size="sm"
-                onClick={openPalette}
-                className="fixed bottom-4 right-4 z-10 gap-2 border border-border/50 bg-background/90 shadow-lg backdrop-blur-sm hover:bg-background"
-                aria-label="Open jump to menu (⌘K doesn’t work inside PDF)"
-            >
-                <Search className="size-4" />
-                Jump to
-            </Button>
-        </>
+        <div className="arrive mx-auto max-w-6xl px-4 pt-24 pb-5">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6">
+                <h1 className="text-3xl font-semibold">Résumé</h1>
+                <div className="flex gap-6 text-sm">
+                    <a className="portfolio-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                        Open PDF <ArrowUpRight size={16} />
+                    </a>
+                    <a className="portfolio-link" href="/resume.pdf" download>
+                        Download <Download size={16} />
+                    </a>
+                </div>
+            </div>
+            <iframe
+                src="/resume.pdf"
+                className="h-[calc(100dvh-12rem)] min-h-96 w-full rounded-lg border"
+                title="Résumé PDF"
+            />
+        </div>
     );
 }

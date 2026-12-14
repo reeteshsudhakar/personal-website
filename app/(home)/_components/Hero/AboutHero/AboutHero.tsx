@@ -1,18 +1,33 @@
-import { HeroSection } from "../HeroSection";
-import aboutBackground from "@/public/heros/chicago.jpg";
+import Image from "next/image";
+import Link from "next/link";
+import skyline from "@/public/heros/chicago.jpg";
+import { ArrowUpRight } from "lucide-react";
 
 export function AboutHero() {
     return (
-        <HeroSection image={aboutBackground} overlayClassName="bg-black/60" imageAlt="">
-            <h2 className="px-4 text-center text-[28px] font-extrabold text-white xs:text-left md:text-5xl">
-                A Little Bit About Me
-            </h2>
-            <p className="max-w-3xl px-6 py-8 text-center text-xl text-white">
-                I recently completed my B.S. and M.S. in Computer Science at Georgia Tech. I&apos;m a Software Engineer
-                at <span className="font-bold text-[#d6b6ef]">Chicago Trading Company.</span> I&apos;m into full-stack
-                development, and I love working with data. I&apos;m also a huge fan of music - I&apos;ve done choir, a
-                cappella, and Carnatic music!
-            </p>
-        </HeroSection>
+        <section id="about" className="mx-auto max-w-6xl scroll-mt-12 px-6 pt-24 md:px-10 md:pt-32">
+            <div className="reveal grid gap-6 md:grid-cols-[2fr_3fr]">
+                <h2 className="portfolio-title">About me</h2>
+                <div className="space-y-5 text-lg leading-relaxed">
+                    <p>
+                        I studied computer science at Georgia Tech, where I earned my bachelor’s and master’s degrees.
+                        Now I work at Chicago Trading Company, where my interests in finance and software meet.
+                    </p>
+                    <p>
+                        Music has always been part of my life, from Carnatic music to choir and a cappella. And yes, I’d
+                        love to see a picture of your dog.
+                    </p>
+                    <Link className="portfolio-link" href="/experience">
+                        Experience <ArrowUpRight size={18} />
+                    </Link>
+                </div>
+            </div>
+            <Image
+                src={skyline}
+                alt="Chicago skyline from Lake Michigan"
+                sizes="(min-width:1152px) 1072px, 94vw"
+                className="reveal mt-12 aspect-[2/1] w-full rounded-xl object-cover sm:aspect-[3/1]"
+            />
+        </section>
     );
 }

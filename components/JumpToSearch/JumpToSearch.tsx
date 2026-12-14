@@ -67,7 +67,7 @@ export function JumpToSearch({ sectionItems, onNavigate }: { sectionItems: Secti
             window.open(href, "_blank", "noopener,noreferrer");
         } else {
             if (href === "/" && pathname === "/") {
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({ top: 0, behavior: "auto" });
             } else {
                 router.push(href);
             }
@@ -80,16 +80,12 @@ export function JumpToSearch({ sectionItems, onNavigate }: { sectionItems: Secti
         <>
             <Button
                 variant="ghost"
-                size="sm"
+                size="icon"
                 onClick={() => setOpen(true)}
-                className="w-full justify-start gap-2 text-white/80 hover:bg-white/10 hover:text-white"
+                className="size-10 rounded-full text-white hover:bg-white/10 hover:text-white"
                 aria-label="Jump to page (⌘K)"
             >
                 <Search className="size-4 shrink-0" />
-                <span className="truncate">Jump to...</span>
-                <kbd className="pointer-events-none ml-auto hidden h-5 select-none items-center gap-0.5 rounded border border-white/20 px-1.5 font-mono text-[10px] font-medium sm:inline-flex">
-                    ⌘K
-                </kbd>
             </Button>
             <CommandDialog
                 open={open}
