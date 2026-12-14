@@ -5,7 +5,7 @@ export function ContactButtons() {
         <div className="flex flex-wrap gap-x-6 gap-y-1">
             {[
                 ["Email me", "mailto:reesud6187@gmail.com"],
-                ["Schedule a meeting", "https://calendly.com/reesud6187/30min"],
+                ["LinkedIn", "https://www.linkedin.com/in/reeteshsudhakar/"],
                 ["Instagram", "https://instagram.com/reeteshsudhakar"],
                 ["Save contact", "/contact.vcf"],
             ].map(([label, href]) => (
