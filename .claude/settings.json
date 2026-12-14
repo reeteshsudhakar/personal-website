@@ -1,0 +1,14 @@
+{
+    "hooks": {
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "sh \"$(git rev-parse --show-toplevel)/.agents/hooks/session-start.sh\""
+                    }
+                ]
+            }
+        ]
+    }
+}

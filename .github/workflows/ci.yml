@@ -69,6 +69,14 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
+            - name: Verify project commands and shared agent files
+              run: |
+                  npm run just -- --fmt --check
+                  test CLAUDE.md -ef AGENTS.md
+                  for skill in .agents/skills/*; do
+                      test ".claude/skills/${skill##*/}/SKILL.md" -ef "$skill/SKILL.md"
+                  done
+
             - name: Check scripts, workflows, conflicts and file sizes
               run: npx prek run --from-ref "$BASE_SHA" --to-ref HEAD shellcheck actionlint check-merge-conflict check-added-large-files
             - name: Scan PR commits for secrets
