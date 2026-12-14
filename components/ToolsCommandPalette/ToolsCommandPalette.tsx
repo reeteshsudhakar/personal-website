@@ -40,12 +40,12 @@ export function ToolsCommandPalette() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setOpen(true)}
-                className="h-10 rounded-full border border-white/60 bg-background/70 px-3.5 text-muted-foreground shadow-sm backdrop-blur transition-all hover:border-primary/25 hover:bg-background hover:text-foreground dark:border-white/10 dark:bg-background/60"
+                className="h-10 rounded-lg text-foreground hover:bg-muted"
                 aria-label="Jump to tool (⌘K)"
             >
                 <Search className="size-4 shrink-0" />
                 <span className="hidden sm:inline">Jump to tool</span>
-                <kbd className="pointer-events-none hidden h-5 select-none items-center gap-0.5 rounded-full border border-border/80 bg-background/80 px-2 font-mono text-[10px] font-medium sm:inline-flex">
+                <kbd className="pointer-events-none hidden h-5 select-none items-center gap-0.5 rounded border border-border bg-background/80 px-2 font-mono text-[10px] font-medium sm:inline-flex">
                     ⌘K
                 </kbd>
             </Button>
@@ -84,7 +84,7 @@ export function ToolsCommandPalette() {
                                 key={tool.id}
                                 value={`${tool.title} ${tool.description} ${tool.id} ${tool.href}`}
                                 onSelect={() => handleSelect(tool.href)}
-                                keywords={[tool.title, tool.description, tool.id, tool.href]}
+                                keywords={[tool.title, tool.description, tool.keywords, tool.id, tool.href]}
                             >
                                 <span className="font-medium">{tool.href}</span>
                                 <span className="truncate text-muted-foreground">{tool.title}</span>

@@ -140,7 +140,7 @@ export function JumpToSearch({ sectionItems, onNavigate }: { sectionItems: Secti
                                 key={tool.id}
                                 value={`${tool.title} ${tool.description} ${tool.id}`}
                                 onSelect={() => handleSelect(tool.href)}
-                                keywords={[tool.title, tool.description, tool.id]}
+                                keywords={[tool.title, tool.description, tool.keywords, tool.id]}
                             >
                                 {tool.title}
                             </CommandItem>

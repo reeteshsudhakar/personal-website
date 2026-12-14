@@ -70,10 +70,6 @@
     --sidebar-accent-foreground: oklch(0.97 0.008 95deg);
     --sidebar-border: oklch(1 0 0deg / 12%);
     --sidebar-ring: oklch(0.72 0.14 165deg / 40%);
-    --shadow-color: 212deg 54% 18%;
-    --surface-glow: radial-gradient(circle at top left, oklch(0.88 0.05 175deg / 55%), transparent 32%);
-    --surface-grid: linear-gradient(to right, oklch(0.82 0.015 220deg / 22%) 1px, transparent 1px),
-        linear-gradient(to bottom, oklch(0.82 0.015 220deg / 18%) 1px, transparent 1px);
 }
 
 .dark {
@@ -109,10 +105,6 @@
     --sidebar-accent-foreground: oklch(0.955 0.008 95deg);
     --sidebar-border: oklch(1 0 0deg / 10%);
     --sidebar-ring: oklch(0.72 0.14 165deg / 35%);
-    --shadow-color: 211deg 87% 4%;
-    --surface-glow: radial-gradient(circle at top left, oklch(0.5 0.08 165deg / 18%), transparent 34%);
-    --surface-grid: linear-gradient(to right, oklch(1 0 0deg / 6%) 1px, transparent 1px),
-        linear-gradient(to bottom, oklch(1 0 0deg / 4%) 1px, transparent 1px);
 }
 
 [data-project-image] img {
@@ -173,23 +165,6 @@
 
     .font-mono {
         font-family: var(--font-mono), monospace;
-    }
-
-    .surface-panel {
-        background: var(--surface-glow), var(--card);
-        backdrop-filter: blur(22px);
-        box-shadow:
-            0 16px 40px hsl(var(--shadow-color) / 12%),
-            inset 0 1px 0 hsl(0deg 0% 100% / 28%);
-    }
-
-    .surface-grid {
-        background-image: var(--surface-grid);
-        background-size: 24px 24px;
-    }
-
-    .eyebrow {
-        @apply font-mono text-[11px] uppercase tracking-[0.32em];
     }
 
     .text-balance {
