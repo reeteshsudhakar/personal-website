@@ -6,11 +6,11 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "analyze": "ANALYZE=true next build --webpack",
+    "dev": "node scripts/social-previews.mjs && next dev",
+    "build": "node scripts/social-previews.mjs && next build",
+    "analyze": "node scripts/social-previews.mjs && ANALYZE=true next build --webpack",
     "start": "next start",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "node scripts/social-previews.mjs && next typegen && tsc --noEmit",
     "lint": "eslint . && npm run lint:stylelint",
     "lint:stylelint": "stylelint '**/*.css' --cache",
     "commitlint": "commitlint --edit",

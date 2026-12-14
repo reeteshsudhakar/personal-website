@@ -23,3 +23,9 @@ Required GitHub Actions secrets for Vercel workflows:
 ## Photography
 
 [Panorama Chicago](https://commons.wikimedia.org/wiki/File:Panorama_Chicago.jpg) by Bladerunner2019 ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)) shows the skyline from Lake Michigan. It appears in the About section and social previews.
+
+## Social previews
+
+Export `const metadata` with a title in a static route’s page or same-directory layout. The page takes precedence. For client pages, put metadata in the server layout. The normal dev, build and typecheck commands generate Next.js image routes automatically. Restart the dev server after adding or moving a route.
+
+The homepage uses the portrait. Other titled pages use the desk illustration unless their URL has a background override in `lib/social-preview.tsx`. For custom artwork, add an `opengraph-image.jpg` alongside the page. Generated `opengraph-image.tsx` files are ignored by Git. Dynamic segments and `generateMetadata` are outside this generator’s scope.
