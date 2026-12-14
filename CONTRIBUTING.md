@@ -1,8 +1,18 @@
 # Contributing
 
+## Local checks
+
+Run `npm ci` to install [prek](https://prek.j178.dev/) and register the hooks. This replaces the old Husky path. If you manage a custom Git hooks directory, the installer leaves it alone.
+
+- On commit, prek checks staged files for conflict markers, secrets and files over 4 MiB. It runs ESLint, Prettier, Stylelint, ShellCheck and actionlint on matching files. Review and stage any automatic fixes before retrying.
+- Changes to résumé sources or build scripts run `npm run resume:check`. See [local TeX and Poppler setup](resume/README.md).
+- Before pushing, prek checks the branch and runs `npm run typecheck`.
+
+Run `npx prek run` to check staged files manually. The first run downloads hook tools.
+
 ## Commit Messages
 
-This repository uses [Conventional Commits](https://www.conventionalcommits.org/), validated by `commitlint` in a Husky `commit-msg` hook.
+This repository uses [Conventional Commits](https://www.conventionalcommits.org/), validated by `commitlint` in a prek `commit-msg` hook.
 
 Supported format:
 
@@ -48,4 +58,4 @@ Required repository secrets for Vercel workflows:
 
 ## Push Guardrails
 
-A Husky `pre-push` hook blocks direct pushes from the local `master` branch.
+A prek `pre-push` hook blocks direct pushes from the local `master` branch.

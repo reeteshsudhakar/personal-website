@@ -20,6 +20,8 @@ The website serves the file at `/resume.pdf` and embeds it at `/resume`. Startin
 
 ## Publishing
 
+The standalone CI job runs only for changes to LaTeX sources, résumé scripts or the shared build action. Deployments always prepare the PDF, even when the standalone job skips.
+
 Use a PR title like `docs(resume): update work experience`. Review the **resume** artifact on the CI run, check line breaks and links, and keep the same conventional title when squashing. A merge to `master` with that title triggers a patch release and production deployment. Other documentation scopes retain the normal release rules.
 
 Native Vercel Git builds compile with a checksum-pinned TinyTeX distribution on Linux x86-64 and reuse unchanged PDFs from the Next.js build cache.
