@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Greeting } from "./Greeting";
 import portrait from "@/public/heros/intro-hero-background-small.jpg";
 
 export function IntroHero() {
@@ -19,11 +20,7 @@ export function IntroHero() {
                 <div className="absolute inset-0 bg-linear-to-t from-[#102c2c] via-[#102c2c]/30 via-40% to-transparent sm:hidden" />
             </div>
             <div className="mx-auto w-full max-w-[96rem] px-[6vw] pt-[52svh] pb-[6svh] sm:pt-32 sm:pb-20">
-                <h1 className="arrive text-[17vw] leading-[0.92] font-medium tracking-[-0.075em] sm:text-[min(9.3vw,10rem)]">
-                    Reetesh
-                    <br />
-                    <span className="font-serif text-[#d1e6ce] italic tracking-[-0.065em]">Sudhakar</span>
-                </h1>
+                <Greeting />
                 <p className="arrive mt-7 max-w-[33ch] text-lg leading-snug text-pretty [animation-delay:100ms] sm:w-[39vw] lg:text-2xl">
                     Software engineer at Chicago Trading Company. Georgia Tech alum. Dog lover.
                 </p>
