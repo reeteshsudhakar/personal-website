@@ -14,7 +14,7 @@ permissions:
 
 jobs:
     release:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         outputs:
             new_release_published: ${{ steps.semantic_release.outputs.new_release_published }}
             new_release_git_tag: ${{ steps.semantic_release.outputs.new_release_git_tag }}
@@ -50,6 +50,9 @@ jobs:
                   npm run typecheck
                   npm run lint
 
+            - name: Prepare résumé
+              uses: ./.github/actions/build-resume
+
             - name: Semantic release
               id: semantic_release
               uses: cycjimmy/semantic-release-action@v4
@@ -75,7 +78,7 @@ jobs:
     deploy-production:
         needs: release
         if: ${{ needs.release.outputs.new_release_published == 'true' }}
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         env:
             NODE_VERSION: "24"
             NPM_VERSION: "10.8.2"
@@ -116,6 +119,9 @@ jobs:
 
             - name: Pull Vercel Environment Information
               run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }}
+
+            - name: Prepare résumé
+              uses: ./.github/actions/build-resume
 
             - name: Build Project Artifacts
               run: NEXT_PUBLIC_APP_VERSION=${{ env.APP_VERSION }} vercel build --prod --token=${{ env.VERCEL_TOKEN }}

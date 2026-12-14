@@ -2,13 +2,17 @@
 
 This is my personal website! I built it using Next.js, Shadcn, and Tailwind CSS.
 
-See [`CONTRIBUTING.md`](/Users/reeteshsudhakar/git/personal-website/CONTRIBUTING.md) for commit conventions, CI/release workflow, and push guardrails.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for commit conventions, CI/release workflow, and push guardrails.
+
+## Résumé
+
+The [LaTeX source and editing guide](resume/README.md) cover local setup, preview and publishing. Local `npm run dev` and `npm run build` use TeX Live and latexmk to generate `public/resume.pdf`.
 
 ## CI/CD
 
 This repo uses GitHub Actions + Vercel CLI for CI/CD:
 
-- `CI` (`.github/workflows/ci.yml`): runs typecheck + lint on pull requests
+- `CI` (`.github/workflows/ci.yml`): runs typecheck and lint, validates the résumé and uploads the PDF for review
 - `Release` (`.github/workflows/release.yml`): runs on pushes to `master`, publishes semantic releases (`vX.Y.Z`) from Conventional Commits, and deploys production to Vercel when a new release is published
 - `Vercel Preview` (`.github/workflows/vercel-preview.yml`): deploys preview environments for PRs and records deployment status in GitHub
 - `Vercel Production` (`.github/workflows/vercel-production.yml`): manual fallback production deploy by release tag (`workflow_dispatch`)
