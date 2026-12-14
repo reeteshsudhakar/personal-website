@@ -22,7 +22,10 @@
     "release": "semantic-release",
     "prettier:check": "prettier --check \"**/*.{ts,tsx}\"",
     "prettier:write": "prettier --write \"**/*.{ts,tsx}\"",
-    "prepare": "sh scripts/install-hooks.sh"
+    "prepare": "sh scripts/install-hooks.sh",
+    "just": "just",
+    "doctor": "sh scripts/doctor.sh",
+    "check": "npm run typecheck && npm run lint"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -77,6 +80,7 @@
     "eslint-config-next": "^16.5.1",
     "postcss": "^8.5.35",
     "prettier": "^3.10.2",
+    "rust-just": "1.59.0",
     "semantic-release": "^25.0.9",
     "stylelint": "^18.2.0",
     "stylelint-config-standard-scss": "^18.0.0",

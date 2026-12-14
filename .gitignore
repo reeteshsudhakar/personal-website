@@ -123,3 +123,6 @@ dist
 
 # Generated from resume/main.tex
 /public/resume.pdf
+
+# Personal agent settings
+.claude/settings.local.json
