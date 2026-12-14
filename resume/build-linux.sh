@@ -16,6 +16,6 @@ export PATH="$work/.TinyTeX/bin/x86_64-linux:$PATH"
 
 mkdir -p build
 # Resolve PDF links and bookmarks on the second pass.
-for pass in 1 2; do
+for _ in 1 2; do
     pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
 done

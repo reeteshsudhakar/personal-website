@@ -1,0 +1,70 @@
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+
+repos:
+    - repo: https://github.com/pre-commit/pre-commit-hooks
+      rev: v6.0.0
+      hooks:
+          - id: check-merge-conflict
+            args: [--assume-in-merge]
+          - id: check-added-large-files
+            args: [--maxkb=4096, --enforce-all]
+    - repo: https://github.com/shellcheck-py/shellcheck-py
+      rev: v0.11.0.1
+      hooks:
+          - id: shellcheck
+    - repo: https://github.com/rhysd/actionlint
+      rev: v1.7.12
+      hooks:
+          - id: actionlint
+    - repo: https://github.com/gitleaks/gitleaks
+      rev: v8.30.1
+      hooks:
+          - id: gitleaks
+          - id: gitleaks
+            alias: scan-pr
+            stages: [manual]
+            entry: >-
+                sh -c 'gitleaks git --redact --log-opts="${BASE_SHA:?}..HEAD"'
+    - repo: local
+      hooks:
+          - id: eslint
+            name: ESLint
+            language: system
+            entry: node_modules/.bin/eslint --fix
+            files: '\.tsx?$'
+          - id: prettier
+            name: Prettier
+            language: system
+            entry: node_modules/.bin/prettier --write
+            files: '\.tsx?$'
+          - id: stylelint
+            name: Stylelint
+            language: system
+            entry: node_modules/.bin/stylelint --fix
+            files: '\.css$'
+          - id: resume
+            name: Build and verify résumé
+            language: system
+            entry: npm run resume:check
+            files: '^resume/.*\.(tex|cls|sty|sh)$'
+            pass_filenames: false
+          - id: commitlint
+            name: Conventional commit
+            language: system
+            entry: node_modules/.bin/commitlint --edit
+            stages: [commit-msg]
+          - id: protect-master
+            name: Protect master
+            language: system
+            entry: sh scripts/protect-master.sh
+            stages: [pre-push]
+            always_run: true
+            pass_filenames: false
+          - id: typecheck
+            name: Typecheck
+            language: system
+            entry: npm run typecheck
+            stages: [pre-push]
+            always_run: true
+            pass_filenames: false

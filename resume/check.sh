@@ -10,7 +10,9 @@ if grep -E 'Overfull \\[hv]box' build/main.log; then
     fail "Résumé content overflows the layout."
 fi
 
-command -v pdfinfo >/dev/null && command -v pdftotext >/dev/null && command -v pdffonts >/dev/null || fail "Install Poppler (brew install poppler on macOS)."
+for tool in pdfinfo pdftotext pdffonts; do
+    command -v "$tool" >/dev/null || fail "Install Poppler (brew install poppler on macOS)."
+done
 info=$(pdfinfo build/main.pdf)
 grep -Eq '^Pages: +1$' <<<"$info" || fail "Expected exactly one page."
 grep -Eq '^Page size: +612 x 792 pts' <<<"$info" || fail "Expected US Letter (612 x 792 pt)."

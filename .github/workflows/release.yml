@@ -50,7 +50,14 @@ jobs:
                   npm run typecheck
                   npm run lint
 
+            - id: changes
+              name: Check résumé inputs before release
+              env:
+                  BASE_SHA: ${{ github.event.before }}
+              run: sh scripts/resume-changes.sh >> "$GITHUB_OUTPUT"
+
             - name: Prepare résumé
+              if: steps.changes.outputs.resume == 'true'
               uses: ./.github/actions/build-resume
 
             - name: Semantic release
@@ -58,8 +65,6 @@ jobs:
               uses: cycjimmy/semantic-release-action@v4
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  HUSKY: 0
-                  HUSKY_SKIP_HOOKS: 1
 
             - name: Log semantic-release outputs
               run: |

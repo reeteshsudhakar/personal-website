@@ -30,6 +30,8 @@ fi
 mkdir -p build
 args=(-pdf -halt-on-error -interaction=nonstopmode -outdir=build)
 if [[ ${1:-} == watch ]]; then
+    # $success_cmd is a Perl variable evaluated by latexmk.
+    # shellcheck disable=SC2016
     exec latexmk "${args[@]}" -pvc -view=none -e '$success_cmd = "cp build/main.pdf ../public/resume.pdf";' main.tex
 fi
 
