@@ -107,10 +107,6 @@
     --sidebar-ring: oklch(0.72 0.14 165deg / 35%);
 }
 
-[data-project-image] img {
-    border-radius: var(--radius-xl);
-}
-
 @layer base {
     * {
         @apply border-border outline-ring/50;
@@ -124,9 +120,6 @@
         @apply bg-background text-foreground;
 
         font-family: var(--font-body), sans-serif;
-        background-image: radial-gradient(circle at top, oklch(0.94 0.05 190deg / 50%), transparent 35%),
-            radial-gradient(circle at bottom right, oklch(0.9 0.04 150deg / 35%), transparent 28%);
-        background-attachment: fixed;
         text-rendering: optimizelegibility;
         -webkit-font-smoothing: antialiased;
     }
@@ -169,5 +162,155 @@
 
     .text-balance {
         text-wrap: balance;
+    }
+}
+
+.portfolio {
+    min-height: 100svh;
+
+    --radius: 0.75rem;
+}
+
+.portfolio-page {
+    width: min(100% - 2.5rem, 66rem);
+    margin-inline: auto;
+    padding-block: clamp(7.5rem, 12vw, 10rem) 5rem;
+}
+
+.portfolio-title {
+    font-size: clamp(2.75rem, 6vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.06em;
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+.portfolio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-block: 0.45rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 30%, transparent);
+    text-underline-offset: 0.3em;
+}
+
+.portfolio-link:hover {
+    text-decoration-color: currentcolor;
+}
+
+.glass-nav {
+    position: fixed;
+    z-index: 30;
+    top: max(env(safe-area-inset-top), 1rem);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: min(100% - 2rem, 26rem);
+    border: 1px solid rgb(255 255 255 / 26%);
+    border-radius: 3rem;
+    padding: 0.4rem;
+    background: rgb(14 29 34 / 82%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow:
+        inset 0 1px 1px rgb(255 255 255 / 24%),
+        0 6px 24px rgb(6 17 21 / 14%);
+    color: white;
+}
+
+@media (width >= 48rem) {
+    .glass-nav {
+        width: max-content;
+    }
+}
+
+.glass-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(110px 36px at var(--glint, 50%) 0%, rgb(255 255 255 / 27%), transparent);
+    opacity: 0;
+}
+
+@keyframes portrait-in {
+    from {clip-path: inset(0 0 0 100%);}
+    to {clip-path: inset(0);}
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .glass-nav::before { transition: opacity 240ms; }
+    .glass-nav:hover::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (width >= 40rem) {
+    .portrait { animation: portrait-in 850ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+}
+
+.glass-nav nav a {
+    position: relative;
+    padding: 0.65rem clamp(0.65rem, 1.2vw, 1.1rem);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.glass-nav nav a:first-of-type {
+    font-size: 1rem;
+}
+
+.nav-lens {
+    position: absolute;
+    inset: 0 auto 0 0;
+    opacity: 0;
+    background: linear-gradient(160deg, rgb(255 255 255 / 24%), rgb(255 255 255 / 9%));
+    box-shadow:
+        inset 0 1px 1px rgb(255 255 255 / 45%),
+        inset 0 -1px 1px rgb(255 255 255 / 20%);
+    border-radius: 3rem;
+    pointer-events: none;
+    transition:
+        transform 420ms cubic-bezier(0.22, 1.38, 0.36, 1),
+        width 320ms ease,
+        opacity 180ms;
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .arrive {
+        animation: arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+    }
+
+    @supports (animation-timeline: view()) {
+        .reveal {
+            animation: arrive linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 24%;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .nav-lens {
+        transition: none;
     }
 }

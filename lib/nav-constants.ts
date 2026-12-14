@@ -65,7 +65,7 @@ export const navbarSection1Items = {
         {
             label: "Contact",
             icon: IconForms,
-            href: "/contact",
+            href: "/#contact",
         },
         {
             label: "LinkedIn",

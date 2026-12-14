@@ -1,34 +1,33 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { HeroSection } from "../HeroSection";
-import workingOnBackground from "@/public/heros/working-on-background.png";
+import { ArrowUpRight } from "lucide-react";
 
 export function WorkingOnHero() {
     return (
-        <HeroSection image={workingOnBackground} imageAlt="">
-            <h2 className="px-4 text-center text-[28px] font-extrabold text-white xs:text-left md:text-5xl">
-                What am I working on?
-            </h2>
-            <p className="max-w-3xl px-6 py-8 text-center text-xl text-white">
-                Recently built a few websites, overhauled the AI course (CS 3600) curriculum and infrastructure at
-                Georgia Tech. I&apos;m maintaining this website, working on a second brain, and some basic dev tools to
-                self-host to simplify my life. I&apos;m also carving out time to write more. Stay tuned to see the
-                progress!
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-                <Button
-                    asChild
-                    variant="secondary"
-                    size="default"
-                    className="gap-2 bg-white/20 font-bold text-white hover:bg-white/30"
-                >
-                    <Link href="/projects" className="no-underline">
-                        <Sparkles className="size-4" />
-                        View my projects
-                    </Link>
-                </Button>
+        <section className="reveal mx-auto grid max-w-6xl gap-6 px-6 py-24 md:grid-cols-[2fr_3fr] md:px-10 md:py-32">
+            <h2 className="portfolio-title">My work</h2>
+            <div className="text-lg leading-relaxed">
+                <p>
+                    I like building tools I can use every day. This site is home to a few of them, alongside projects
+                    from my time at Georgia Tech, where I also helped redesign the curriculum and infrastructure for CS
+                    3600, the artificial intelligence course.
+                </p>
+                <div className="mt-6 divide-y border-y">
+                    {[
+                        ["/tools", "Developer tools"],
+                        ["/projects", "Projects"],
+                        ["/press", "Press and publications"],
+                    ].map(([href, label]) => (
+                        <Link
+                            key={href}
+                            href={href}
+                            className="group flex items-center justify-between gap-4 py-5 font-display text-2xl font-medium tracking-tight"
+                        >
+                            {label}
+                            <ArrowUpRight className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
+                        </Link>
+                    ))}
+                </div>
             </div>
-        </HeroSection>
+        </section>
     );
 }

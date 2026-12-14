@@ -1,176 +1,111 @@
 "use client";
 
-import React, { useRef, useState, useCallback, useLayoutEffect } from "react";
+import { useRef, useState, useLayoutEffect } from "react";
 import Link from "next/link";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { navbarFooterItems, navbarBlurbs } from "@/lib/nav-constants";
-import { cn } from "@/lib/utils";
+import { Menu } from "lucide-react";
+import { navbarSection1Items, navbarFooterItems, fullName } from "@/lib/nav-constants";
+import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
+import { JumpToSearch } from "@/components/JumpToSearch/JumpToSearch";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-interface NavbarItem {
-    label: string;
-    icon: React.ElementType;
-    href: string;
-}
+const primary = ["/experience", "/projects", "/press", "/resume", "/tools"];
+const items = Object.values(navbarSection1Items)
+    .flat()
+    .filter((item) => primary.includes(item.href))
+    .sort((a, b) => primary.indexOf(a.href) - primary.indexOf(b.href));
 
-interface SectionItems {
-    [key: string]: NavbarItem[];
-}
-
-interface NavbarSectionsProps {
-    sectionItems: SectionItems;
-    pathName?: string | null;
-    onLinkClick?: () => void;
-}
-
-interface NavbarIconProps {
-    Icon: React.ElementType;
-    size: number;
-}
-
-function NavbarIcon({ Icon, size }: NavbarIconProps) {
-    return <Icon size={size} className="text-white" />;
-}
-
-export function NavbarSectionLinks({ sectionItems, pathName }: NavbarSectionsProps) {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const pillRef = useRef<HTMLDivElement>(null);
-    const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
+export function PortfolioNav({ path }: { path: string }) {
+    const [open, setOpen] = useState(false);
+    const bar = useRef<HTMLElement>(null);
+    const lens = useRef<HTMLSpanElement>(null);
+    function highlight(target?: HTMLElement | null) {
+        if (!lens.current) return;
+        const link = target ?? bar.current?.querySelector<HTMLElement>('[aria-current="page"]');
+        lens.current.style.opacity = link ? "1" : "0";
+        if (link) {
+            lens.current.style.width = link.offsetWidth + "px";
+            lens.current.style.transform = `translateX(${link.offsetLeft}px)`;
+        }
+    }
     useLayoutEffect(() => {
-        const pill = pillRef.current;
-        const container = containerRef.current;
-        if (!pill || !container) return;
-
-        if (hoveredIndex === null) {
-            pill.style.visibility = "hidden";
-            return;
-        }
-
-        const el = rowRefs.current[hoveredIndex];
-        if (!el) {
-            pill.style.visibility = "hidden";
-            return;
-        }
-
-        const containerRect = container.getBoundingClientRect();
-        const elRect = el.getBoundingClientRect();
-        pill.style.top = `${elRect.top - containerRect.top}px`;
-        pill.style.height = `${elRect.height}px`;
-        pill.style.visibility = "visible";
-    }, [hoveredIndex]);
-
-    let flatIndex = 0;
+        const observer = new ResizeObserver(() => highlight());
+        if (bar.current) observer.observe(bar.current);
+        highlight();
+        return () => observer.disconnect();
+    }, [path]);
     return (
-        <div ref={containerRef} className="relative flex flex-col px-3">
-            {/* Moving hover pill - position updated via ref to avoid re-render jitter */}
-            <div
-                ref={pillRef}
-                className="pointer-events-none absolute left-2 right-2 rounded-md bg-white/10 transition-all duration-200 ease-out"
-                style={{ visibility: "hidden" }}
-                aria-hidden
-            />
-            {Object.keys(sectionItems).map((section, sectionIndex) => (
-                <div key={sectionIndex} className="space-y-2 pt-4 first:pt-0">
-                    <p className="text-xs text-white/90">{section}</p>
-                    {sectionItems[section].map((item, i) => {
-                        const index = flatIndex++;
-                        const isActive = pathName === item.href;
-                        return (
-                            <Link
-                                key={i}
-                                href={item.href}
-                                className="no-underline"
-                                onMouseEnter={() => setHoveredIndex(index)}
-                                onMouseLeave={() => setHoveredIndex(null)}
-                            >
-                                <div
-                                    ref={(el) => {
-                                        rowRefs.current[index] = el;
-                                    }}
-                                    className={cn(
-                                        "relative z-[1] flex items-center gap-2 rounded-md px-2 py-1.5 text-white transition-colors",
-                                        isActive && "bg-[#50B384]",
-                                    )}
-                                >
-                                    <NavbarIcon Icon={item.icon} size={20} />
-                                    <span>{item.label}</span>
-                                </div>
-                            </Link>
-                        );
-                    })}
-                </div>
-            ))}
-        </div>
-    );
-}
-
-export function NavbarFooter() {
-    return (
-        <div className="flex flex-col items-center justify-center gap-2">
-            <p className="text-xs text-white">{navbarFooterItems.text}</p>
-            <div className="flex items-center gap-2">
-                {navbarFooterItems.links.map((link, index) => (
-                    <Tooltip key={index}>
-                        <TooltipTrigger asChild>
-                            <a
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-white transition-opacity duration-150 hover:opacity-80"
-                            >
-                                <NavbarIcon Icon={link.icon} size={25} />
-                            </a>
-                        </TooltipTrigger>
-                        <TooltipContent side="top">{link.label}</TooltipContent>
-                    </Tooltip>
-                ))}
-            </div>
-        </div>
-    );
-}
-
-export function NavbarTextBlurb({ align = "center" }: { align?: "left" | "center" }) {
-    return (
-        <div
-            className={cn(
-                "flex gap-4",
-                align === "center" && "items-center justify-center",
-                align === "left" && "items-start justify-start",
-            )}
+        <header
+            className="glass-nav"
+            onPointerMove={(event) => {
+                const header = event.currentTarget;
+                header.style.setProperty("--glint", event.clientX - header.getBoundingClientRect().left + "px");
+            }}
         >
-            <div className={cn("space-y-1 py-1", align === "center" && "text-center", align === "left" && "text-left")}>
-                {navbarBlurbs.map((blurb, index) => (
-                    <p key={index} className="text-sm text-white/90">
-                        {blurb}
-                    </p>
+            <nav
+                aria-label="Main"
+                ref={bar}
+                className="relative flex items-center"
+                onMouseLeave={() => highlight()}
+                onBlur={() => highlight()}
+            >
+                <span ref={lens} className="nav-lens" aria-hidden />
+                {[{ label: fullName, href: "/" }, ...items].map(({ label, href }) => (
+                    <Link
+                        key={href}
+                        href={href}
+                        aria-current={path === href ? "page" : undefined}
+                        className={href === "/" ? "font-display font-bold tracking-tight" : "hidden md:flex"}
+                        onMouseEnter={(e) => highlight(e.currentTarget)}
+                        onFocus={(e) => highlight(e.currentTarget)}
+                    >
+                        {label}
+                    </Link>
                 ))}
+            </nav>
+            <div className="flex items-center">
+                <JumpToSearch sectionItems={navbarSection1Items} />
+                <Sheet open={open} onOpenChange={setOpen}>
+                    <SheetTrigger
+                        aria-label="Open menu"
+                        className="grid size-10 place-items-center rounded-full hover:bg-white/15"
+                    >
+                        <Menu size={19} />
+                    </SheetTrigger>
+                    <SheetContent className="overflow-y-auto bg-background px-7 py-8">
+                        <SheetTitle className="font-display text-xl">
+                            <Link href="/" onClick={() => setOpen(false)}>
+                                {fullName}
+                            </Link>
+                        </SheetTitle>
+                        {Object.entries(navbarSection1Items).map(([group, links]) => (
+                            <section key={group}>
+                                <h2 className="mb-1 border-b pb-2 text-sm text-muted-foreground">{group}</h2>
+                                {links.map(({ label, href, icon: Icon }) => (
+                                    <Link
+                                        key={href}
+                                        href={href}
+                                        onClick={() => setOpen(false)}
+                                        aria-current={path === href ? "page" : undefined}
+                                        className="flex items-center gap-3 py-2 text-base hover:underline aria-[current=page]:font-bold"
+                                    >
+                                        <Icon size={18} />
+                                        {label}
+                                    </Link>
+                                ))}
+                            </section>
+                        ))}
+                        <div className="flex items-center gap-3 border-t pt-4 text-sm">
+                            <ThemeToggle />
+                            <span>{navbarFooterItems.text}</span>
+                            {navbarFooterItems.links.map(({ href, label, icon: Icon }) => (
+                                <a key={href} href={href} aria-label={label}>
+                                    <Icon size={20} />
+                                </a>
+                            ))}
+                        </div>
+                    </SheetContent>
+                </Sheet>
             </div>
-        </div>
-    );
-}
-
-export function NavbarSectionLinksSmall({ sectionItems, pathName, onLinkClick }: NavbarSectionsProps) {
-    return (
-        <div className="flex flex-col px-0">
-            {Object.keys(sectionItems).map((section, index) => (
-                <div key={index} className="space-y-2 pt-3 first:pt-0">
-                    <p className="text-xs text-white/90">{section}</p>
-                    {sectionItems[section].map((item, i) => (
-                        <Link key={i} href={item.href} className="no-underline" onClick={onLinkClick}>
-                            <div
-                                className={cn(
-                                    "flex items-center gap-2 rounded-md py-1.5 pl-0 pr-2 text-white transition-colors duration-150 hover:bg-white/10",
-                                    pathName === item.href && "bg-[#50B384]",
-                                )}
-                            >
-                                <NavbarIcon Icon={item.icon} size={20} />
-                                <span>{item.label}</span>
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            ))}
-        </div>
+        </header>
     );
 }
