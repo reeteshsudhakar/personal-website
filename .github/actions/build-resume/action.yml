@@ -20,7 +20,7 @@ runs:
                   packages+=(poppler-utils)
               fi
               if [[ "${{ steps.cache.outputs.cache-hit }}" != true ]]; then
-                  packages+=(latexmk texlive-latex-extra cm-super-minimal)
+                  packages+=(latexmk texlive-latex-extra cm-super)
               fi
               if (( ${#packages[@]} )); then
                   sudo apt-get update -qq

@@ -4,7 +4,7 @@ Edit contact details in [main.tex](main.tex), individual entries in [sections](s
 
 ## Local setup
 
-Install TeX Live with pdfLaTeX and latexmk. Validation also uses Poppler for `pdfinfo` and `pdftotext`. On macOS, MacTeX includes the TeX dependencies. Install Poppler with `brew install poppler`. On Ubuntu, install `latexmk texlive-latex-extra cm-super-minimal poppler-utils`.
+Install TeX Live with pdfLaTeX and latexmk. Validation also uses Poppler for `pdfinfo` and `pdftotext`. On macOS, MacTeX includes the TeX dependencies. Install Poppler with `brew install poppler`. On Ubuntu, install `latexmk texlive-latex-extra cm-super poppler-utils`.
 
 Run these commands from the repository root.
 
