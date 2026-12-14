@@ -26,6 +26,7 @@ Releases are automated with `semantic-release` on pushes to `master`.
 - `feat` -> minor version bump
 - `fix` and `perf` -> patch version bump
 - `feat!` or `BREAKING CHANGE:` -> major version bump
+- `docs(resume)` -> patch version bump for [résumé updates](resume/README.md). Use this scope in the squash commit title.
 - Other types are valid for commit clarity but usually do not trigger a release unless marked as breaking
 - Releases are published as Git tags + GitHub Releases.
 

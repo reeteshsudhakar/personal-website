@@ -14,7 +14,7 @@ permissions:
 
 jobs:
     deploy-production:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         env:
             NODE_VERSION: "24"
             NPM_VERSION: "10.8.2"
@@ -48,6 +48,11 @@ jobs:
 
             - name: Pull Vercel Environment Information
               run: vercel pull --yes --environment=production --token=${{ env.VERCEL_TOKEN }}
+
+            - name: Prepare résumé
+              # Older release tags already contain public/resume.pdf.
+              if: hashFiles('resume/main.tex') != ''
+              uses: ./.github/actions/build-resume
 
             - name: Build Project Artifacts
               run: NEXT_PUBLIC_APP_VERSION=${{ env.APP_VERSION }} vercel build --prod --token=${{ env.VERCEL_TOKEN }}

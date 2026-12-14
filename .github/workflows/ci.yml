@@ -4,6 +4,23 @@ on:
     pull_request:
 
 jobs:
+    resume:
+        runs-on: ubuntu-24.04
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+
+            - name: Prepare résumé
+              uses: ./.github/actions/build-resume
+
+            - name: Upload résumé for review
+              uses: actions/upload-artifact@v6
+              with:
+                  name: resume
+                  path: public/resume.pdf
+                  if-no-files-found: error
+
     validate:
         runs-on: ubuntu-latest
         env:

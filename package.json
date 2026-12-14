@@ -6,6 +6,11 @@
     "node": "24.x"
   },
   "scripts": {
+    "resume:build": "bash resume/build.sh",
+    "resume:watch": "bash resume/build.sh watch",
+    "resume:check": "npm run resume:build && bash resume/check.sh",
+    "predev": "bash resume/build.sh site",
+    "prebuild": "bash resume/build.sh site",
     "dev": "node scripts/social-previews.mjs && next dev",
     "build": "node scripts/social-previews.mjs && next build",
     "analyze": "node scripts/social-previews.mjs && ANALYZE=true next build --webpack",

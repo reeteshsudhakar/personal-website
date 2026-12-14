@@ -120,3 +120,6 @@ dist
 .DS_Store
 .vercel
 /app/**/opengraph-image.tsx
+
+# Generated from resume/main.tex
+/public/resume.pdf

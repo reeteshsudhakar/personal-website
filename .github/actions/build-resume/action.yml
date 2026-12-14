@@ -1,0 +1,41 @@
+name: Build résumé
+description: Compile or restore the résumé, check it and publish it to the local Next.js public directory.
+runs:
+    using: composite
+    steps:
+        - name: Restore compiled résumé
+          id: cache
+          uses: actions/cache@v5
+          with:
+              path: |
+                  resume/build/main.pdf
+                  resume/build/main.log
+              key: resume-texlive2023-${{ hashFiles('resume/**/*.tex', 'resume/**/*.cls', 'resume/**/*.sty', 'resume/*.sh', '.github/actions/build-resume/action.yml') }}
+
+        - name: Install PDF tools and compiler on demand
+          shell: bash
+          run: |
+              packages=()
+              if ! command -v pdfinfo || ! command -v pdftotext; then
+                  packages+=(poppler-utils)
+              fi
+              if [[ "${{ steps.cache.outputs.cache-hit }}" != true ]]; then
+                  packages+=(latexmk texlive-latex-extra cm-super-minimal)
+              fi
+              if (( ${#packages[@]} )); then
+                  sudo apt-get update -qq
+                  sudo apt-get install -y --no-install-recommends "${packages[@]}"
+              fi
+
+        - name: Compile with TeX Live 2023
+          if: steps.cache.outputs.cache-hit != 'true'
+          shell: bash
+          run: |
+              pdflatex --version | grep 'TeX Live 2023'
+              bash resume/build.sh
+
+        - name: Verify and stage PDF
+          shell: bash
+          run: |
+              bash resume/check.sh
+              cp resume/build/main.pdf public/resume.pdf
