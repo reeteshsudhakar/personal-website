@@ -1,4 +1,10 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import { ArrowUpRight, Download } from "lucide-react";
+
+const ResumePreview = dynamic(() => import("./ResumePreview"), { ssr: false });
+
 export default function ResumeView() {
     return (
         <div className="arrive mx-auto max-w-6xl px-4 pt-24 pb-5">
@@ -13,11 +19,9 @@ export default function ResumeView() {
                     </a>
                 </div>
             </div>
-            <iframe
-                src="/resume.pdf"
-                className="h-[calc(100dvh-12rem)] min-h-96 w-full rounded-lg border"
-                title="Résumé PDF"
-            />
+            <div className="aspect-[17/22] overflow-hidden rounded-lg bg-white text-black">
+                <ResumePreview />
+            </div>
         </div>
     );
 }
