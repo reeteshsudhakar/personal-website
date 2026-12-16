@@ -1,0 +1,31 @@
+name: Dependabot auto-merge
+
+on:
+    pull_request:
+        branches: [master]
+        types: [opened, reopened, synchronize, ready_for_review]
+
+jobs:
+    auto-merge:
+        if: >-
+            github.event.pull_request.user.login == 'dependabot[bot]' &&
+            github.event.pull_request.head.repo.full_name == github.repository &&
+            !github.event.pull_request.draft
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: write
+            pull-requests: write
+        steps:
+            # Read verified Dependabot metadata without checking out the PR.
+            - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+              id: metadata
+
+            - name: Queue minor and patch updates after required checks and reviews
+              if: >-
+                  steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
+                  steps.metadata.outputs.update-type == 'version-update:semver-patch'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  PR_URL: ${{ github.event.pull_request.html_url }}
+                  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+              run: gh pr merge "$PR_URL" --auto --squash --match-head-commit "$HEAD_SHA"
