@@ -10,6 +10,10 @@ Run `npm ci` to install [prek](https://prek.j178.dev/) and register the hooks. T
 
 Run `npx prek run` to check staged files manually. The first run downloads hook tools.
 
+### TypeScript compatibility
+
+Use `npm run typecheck` to run TypeScript 7. Both compiler packages expose `tsc`, so this script selects the pinned `typescript-cli` alias explicitly. ESLint, Next.js and the social preview generator still use the TypeScript 6 compiler API. Remove the alias once those tools can use TypeScript 7 directly.
+
 ## Commit Messages
 
 This repository uses [Conventional Commits](https://www.conventionalcommits.org/), validated by `commitlint` in a prek `commit-msg` hook.
