@@ -42,6 +42,8 @@ Pushes to `master` run [semantic-release core](.github/release/) with the GitHub
 
 ## CI and Merge Flow
 
+`vercel.json` disables automatic Vercel Git deployments on `master` only. Other branches retain native previews. Production uses the tagged builds below so a merge without a release preserves the deployed version badge.
+
 - `CI` workflow (`.github/workflows/ci.yml`) runs on pull requests.
 - `Release` workflow (`.github/workflows/release.yml`) runs on pushes to `master`, publishes semantic releases, and deploys production to Vercel when a new release is published.
 - `Vercel Preview` workflow (`.github/workflows/vercel-preview.yml`) deploys PR previews and records GitHub deployment status.
