@@ -2,7 +2,7 @@
 
 import { useRef, useState, useLayoutEffect } from "react";
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { GitPullRequest, Menu, Tag } from "lucide-react";
 import { navbarSection1Items, navbarFooterItems, fullName } from "@/lib/nav-constants";
 import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { JumpToSearch } from "@/components/JumpToSearch/JumpToSearch";
@@ -13,6 +13,26 @@ const items = Object.values(navbarSection1Items)
     .flat()
     .filter((item) => primary.includes(item.href))
     .sort((a, b) => primary.indexOf(a.href) - primary.indexOf(b.href));
+
+function VersionBadge() {
+    const version = process.env.NEXT_PUBLIC_APP_VERSION;
+    const release = version?.match(/^v\d+\.\d+\.\d+$/)?.[0];
+    const pr = version?.match(/^pr-(\d+)-[a-f0-9]+$/)?.[1] ?? process.env.NEXT_PUBLIC_VERCEL_GIT_PULL_REQUEST_ID;
+    if (!release && !pr) return null;
+
+    const Icon = release ? Tag : GitPullRequest;
+    const path = release ? `releases/tag/${release}` : `pull/${pr}`;
+    return (
+        <a
+            href={`https://github.com/reeteshsudhakar/personal-website/${path}`}
+            aria-label={release ? `Release notes for ${release}` : `Preview pull request #${pr}`}
+            className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+            <Icon size={12} aria-hidden />
+            {release ?? `PR #${pr}`}
+        </a>
+    );
+}
 
 export function PortfolioNav({ path }: { path: string }) {
     const [open, setOpen] = useState(false);
@@ -94,14 +114,17 @@ export function PortfolioNav({ path }: { path: string }) {
                                 ))}
                             </section>
                         ))}
-                        <div className="flex items-center gap-3 border-t pt-4 text-sm">
+                        <div className="flex flex-wrap items-center gap-3 border-t pt-4 text-sm">
                             <ThemeToggle />
-                            <span>{navbarFooterItems.text}</span>
-                            {navbarFooterItems.links.map(({ href, label, icon: Icon }) => (
-                                <a key={href} href={href} aria-label={label}>
-                                    <Icon size={20} />
-                                </a>
-                            ))}
+                            <div className="order-last flex w-full items-center gap-3 sm:order-none sm:w-auto">
+                                <span>{navbarFooterItems.text}</span>
+                                {navbarFooterItems.links.map(({ href, label, icon: Icon }) => (
+                                    <a key={href} href={href} aria-label={label}>
+                                        <Icon size={20} />
+                                    </a>
+                                ))}
+                            </div>
+                            <VersionBadge />
                         </div>
                     </SheetContent>
                 </Sheet>
