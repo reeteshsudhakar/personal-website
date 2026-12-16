@@ -31,7 +31,7 @@ jobs:
               run: echo "APP_VERSION=${{ inputs.release_tag }}" >> "$GITHUB_ENV"
 
             - name: Setup Node
-              uses: actions/setup-node@v6
+              uses: actions/setup-node@v7
               with:
                   node-version: ${{ env.NODE_VERSION }}
                   cache: npm
