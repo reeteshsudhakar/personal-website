@@ -11,6 +11,8 @@ permissions:
 
 jobs:
     deploy-preview:
+        # Dependabot has no Actions secrets. Use its native Vercel preview instead.
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
         runs-on: ubuntu-24.04
         env:
             NODE_VERSION: "24"
