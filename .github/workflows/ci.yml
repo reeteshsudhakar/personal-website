@@ -87,3 +87,14 @@ jobs:
 
             - name: Lint
               run: npm run lint
+
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: "26"
+                  package-manager-cache: false
+
+            - name: Verify release decisions and deployment outputs
+              working-directory: .github/release
+              run: |
+                  npm ci --ignore-scripts
+                  bash test.sh
