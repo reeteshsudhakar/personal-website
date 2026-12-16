@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: monthly
     labels: [dependencies, javascript]
+    # Revisit when Next.js, ESLint and the social preview generator support TypeScript 7 (#111).
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "fix(deps)"
       prefix-development: "chore(deps-dev)"
