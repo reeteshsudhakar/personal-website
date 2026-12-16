@@ -45,7 +45,7 @@ Pushes to `master` run [semantic-release core](.github/release/) with the GitHub
 - `CI` workflow (`.github/workflows/ci.yml`) runs on pull requests.
 - `Release` workflow (`.github/workflows/release.yml`) runs on pushes to `master`, publishes semantic releases, and deploys production to Vercel when a new release is published.
 - `Vercel Preview` workflow (`.github/workflows/vercel-preview.yml`) deploys PR previews and records GitHub deployment status.
-  - It runs for non-draft PRs from this repository (not forks), because it requires repository secrets.
+  - It runs for non-draft PRs from this repository and skips forks and Dependabot PRs because it requires Actions secrets. Dependabot still runs CI and the native Vercel integration.
 - `Vercel Production` workflow (`.github/workflows/vercel-production.yml`) is a manual fallback deploy by release tag (`workflow_dispatch`).
 - Both Vercel workflows also create GitHub Deployment records so deployments appear in the repository Deployments tab.
 - Vercel workflows set `NEXT_PUBLIC_APP_VERSION` from Git metadata (PR/SHA for previews, release tag for production), so `package.json` version is not the deployment source of truth.
