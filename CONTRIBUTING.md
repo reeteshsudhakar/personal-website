@@ -31,7 +31,7 @@ Common supported types include:
 
 ## Release Rules
 
-Releases are automated with `semantic-release` on pushes to `master`.
+Pushes to `master` run [semantic-release core](.github/release/) with the GitHub plugin. The release job installs its own locked dependencies on Node 26. The website and its checks use Node 24.
 
 - `feat` -> minor version bump
 - `fix` and `perf` -> patch version bump
