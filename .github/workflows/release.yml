@@ -28,7 +28,7 @@ jobs:
                   fetch-depth: 0
 
             - name: Setup Node
-              uses: actions/setup-node@v6
+              uses: actions/setup-node@v7
               with:
                   node-version: ${{ env.NODE_VERSION }}
                   cache: npm
@@ -60,7 +60,7 @@ jobs:
               if: steps.changes.outputs.resume == 'true'
               uses: ./.github/actions/build-resume
 
-            - uses: actions/setup-node@v6
+            - uses: actions/setup-node@v7
               with:
                   node-version: "26"
                   package-manager-cache: false
@@ -116,7 +116,7 @@ jobs:
               run: echo "APP_VERSION=${{ env.RELEASE_TAG }}" >> "$GITHUB_ENV"
 
             - name: Setup Node
-              uses: actions/setup-node@v6
+              uses: actions/setup-node@v7
               with:
                   node-version: ${{ env.NODE_VERSION }}
                   cache: npm
