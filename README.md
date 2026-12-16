@@ -4,6 +4,8 @@ This is my personal website! I built it using Next.js, Shadcn, and Tailwind CSS.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for commit conventions, CI/release workflow, and push guardrails.
 
+[Changelog](https://github.com/reeteshsudhakar/personal-website/releases)
+
 ## Quickstart
 
 Use Node 24 and npm. The dev server and production build also compile the résumé, so [install TeX Live with latexmk](resume/README.md) first. Poppler is needed for PDF validation.
