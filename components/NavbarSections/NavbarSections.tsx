@@ -38,6 +38,8 @@ export function PortfolioNav({ path }: { path: string }) {
     const [open, setOpen] = useState(false);
     const bar = useRef<HTMLElement>(null);
     const lens = useRef<HTMLSpanElement>(null);
+    const drawerLinks = useRef<HTMLDivElement>(null);
+    const drawerLens = useRef<HTMLSpanElement>(null);
     function highlight(target?: HTMLElement | null) {
         if (!lens.current) return;
         const link = target ?? bar.current?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -53,6 +55,27 @@ export function PortfolioNav({ path }: { path: string }) {
         highlight();
         return () => observer.disconnect();
     }, [path]);
+    function highlightDrawer(target?: HTMLElement | null) {
+        const link = target ?? drawerLinks.current?.querySelector<HTMLElement>('[aria-current="page"]');
+        if (!drawerLens.current || !drawerLinks.current) return;
+        drawerLens.current.style.opacity = link ? "1" : "0";
+        if (link) {
+            const parent = drawerLinks.current.getBoundingClientRect();
+            const rect = link.getBoundingClientRect();
+            drawerLens.current.style.height = `${rect.height}px`;
+            drawerLens.current.style.transform = `translateY(${rect.top - parent.top + drawerLinks.current.scrollTop}px)`;
+        }
+    }
+    useLayoutEffect(() => {
+        if (!open) return;
+        const frame = requestAnimationFrame(() => highlightDrawer());
+        const observer = new ResizeObserver(() => highlightDrawer());
+        if (drawerLinks.current) observer.observe(drawerLinks.current);
+        return () => {
+            cancelAnimationFrame(frame);
+            observer.disconnect();
+        };
+    }, [open, path]);
     return (
         <header
             className="glass-nav"
@@ -91,29 +114,39 @@ export function PortfolioNav({ path }: { path: string }) {
                     >
                         <Menu size={19} />
                     </SheetTrigger>
-                    <SheetContent className="overflow-y-auto bg-background px-7 py-8">
+                    <SheetContent className="glass-drawer overflow-y-auto px-7 py-8">
                         <SheetTitle className="font-display text-xl">
                             <Link href="/" onClick={() => setOpen(false)}>
                                 {fullName}
                             </Link>
                         </SheetTitle>
-                        {Object.entries(navbarSection1Items).map(([group, links]) => (
-                            <section key={group}>
-                                <h2 className="mb-1 border-b pb-2 text-sm text-muted-foreground">{group}</h2>
-                                {links.map(({ label, href, icon: Icon }) => (
-                                    <Link
-                                        key={href}
-                                        href={href}
-                                        onClick={() => setOpen(false)}
-                                        aria-current={path === href ? "page" : undefined}
-                                        className="flex items-center gap-3 py-2 text-base hover:underline aria-[current=page]:font-bold"
-                                    >
-                                        <Icon size={18} />
-                                        {label}
-                                    </Link>
-                                ))}
-                            </section>
-                        ))}
+                        <div
+                            ref={drawerLinks}
+                            className="relative flex flex-col gap-4"
+                            onMouseLeave={() => highlightDrawer()}
+                            onBlur={() => highlightDrawer()}
+                        >
+                            <span ref={drawerLens} className="nav-lens drawer-lens" aria-hidden />
+                            {Object.entries(navbarSection1Items).map(([group, links]) => (
+                                <section key={group}>
+                                    <h2 className="mb-1 border-b pb-2 text-sm text-muted-foreground">{group}</h2>
+                                    {links.map(({ label, href, icon: Icon }) => (
+                                        <Link
+                                            key={href}
+                                            href={href}
+                                            onClick={() => setOpen(false)}
+                                            aria-current={path === href ? "page" : undefined}
+                                            className="relative z-10 flex items-center gap-3 rounded-full px-3 py-2 text-base aria-[current=page]:font-bold"
+                                            onMouseEnter={(event) => highlightDrawer(event.currentTarget)}
+                                            onFocus={(event) => highlightDrawer(event.currentTarget)}
+                                        >
+                                            <Icon size={18} />
+                                            {label}
+                                        </Link>
+                                    ))}
+                                </section>
+                            ))}
+                        </div>
                         <div className="flex flex-wrap items-center gap-3 border-t pt-4 text-sm">
                             <ThemeToggle />
                             <div className="order-last flex w-full items-center gap-3 sm:order-none sm:w-auto">
