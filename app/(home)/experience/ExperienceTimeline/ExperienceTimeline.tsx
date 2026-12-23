@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Plus, ArrowUpRight } from "lucide-react";
+import { Accordion } from "radix-ui";
 import { experiences, formatExperienceDates, sortExperiencesByDate } from "@/lib/constants";
 
 export default function ExperienceTimeline() {
@@ -12,10 +15,14 @@ export default function ExperienceTimeline() {
                     Résumé <ArrowUpRight size={16} />
                 </Link>
             </div>
-            <div className="divide-y border-y">
+            <Accordion.Root type="single" collapsible className="divide-y border-y">
                 {sortExperiencesByDate(experiences).map((exp) => (
-                    <details className="group" key={exp.company + exp.startDate + exp.title}>
-                        <summary className="flex cursor-pointer list-none items-center gap-4 py-6 md:gap-6 [&::-webkit-details-marker]:hidden">
+                    <Accordion.Item
+                        className="group"
+                        value={exp.company + exp.startDate + exp.title}
+                        key={exp.company + exp.startDate + exp.title}
+                    >
+                        <Accordion.Trigger className="flex w-full cursor-pointer items-center gap-4 py-6 text-left md:gap-6">
                             <Image
                                 src={exp.imagePath}
                                 alt=""
@@ -38,27 +45,29 @@ export default function ExperienceTimeline() {
                             </span>
                             <Plus
                                 aria-hidden
-                                className="size-5 shrink-0 group-open:rotate-45 motion-safe:transition-transform"
+                                className="size-5 shrink-0 group-data-[state=open]:rotate-45 motion-safe:transition-transform"
                             />
-                        </summary>
-                        <div className="arrive max-w-3xl space-y-4 pb-7 leading-7 md:ml-[4.5rem]">
-                            <p>{exp.description}</p>
-                            <div className="flex flex-wrap items-center gap-x-6 text-sm">
-                                <a
-                                    href={exp.companyLink}
-                                    className="portfolio-link"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    {exp.company}
-                                    <ArrowUpRight size={15} />
-                                </a>
-                                <span className="text-muted-foreground">{exp.location}</span>
+                        </Accordion.Trigger>
+                        <Accordion.Content className="experience-disclosure overflow-hidden">
+                            <div className="max-w-3xl space-y-4 pb-7 leading-7 md:ml-[4.5rem]">
+                                <p className="whitespace-pre-line">{exp.description}</p>
+                                <div className="flex flex-wrap items-center gap-x-6 text-sm">
+                                    <a
+                                        href={exp.companyLink}
+                                        className="portfolio-link"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        {exp.company}
+                                        <ArrowUpRight size={15} />
+                                    </a>
+                                    <span className="text-muted-foreground">{exp.location}</span>
+                                </div>
                             </div>
-                        </div>
-                    </details>
+                        </Accordion.Content>
+                    </Accordion.Item>
                 ))}
-            </div>
+            </Accordion.Root>
         </section>
     );
 }

@@ -16,17 +16,21 @@ import {
 import {
     PythonOriginal,
     JavaOriginal,
-    Html5Original,
-    Css3Original,
-    JavascriptOriginal,
     ReactOriginal,
     NextjsOriginal,
     TypescriptOriginal,
     PostgresqlOriginal,
+    MicrosoftsqlserverOriginal,
+    RedhatOriginal,
     DjangoPlain,
-    PycharmOriginal,
+    SpringOriginal,
+    KubernetesOriginal,
+    RancherOriginal,
+    TerraformOriginal,
+    VaultOriginal,
+    GitlabOriginal,
+    JenkinsOriginal,
     IntellijOriginal,
-    AnacondaOriginal,
     GitOriginal,
     SupabaseOriginal,
     FastapiOriginal,
@@ -108,14 +112,37 @@ export function sortExperiencesByDate<T extends { startDate: string; endDate: st
 
 export const experiences = [
     {
-        title: "Associate Engineer",
+        title: "Engineer - 0DTX",
         company: "Chicago Trading Company",
         companyLink: "https://www.chicagotrading.com/",
         location: "Chicago, IL",
-        description: "Desk Developer - US Indexes and Discretionary Trading",
-        startDate: "2025-08-01",
+        description:
+            "Engineer - 0DTX · Nov. 2026 - Present\nEngineer - US Indexes / Discretionary Trading · Apr. 2026 - Nov. 2026\nAssociate Engineer - US Indexes / Discretionary Trading · Aug. 2025 - Apr. 2026",
+        startDate: "2026-11-01",
         endDate: null as string | null,
         imagePath: "/logos/ctc.jpg",
+    },
+    {
+        title: "Software Engineer Intern - Enterprise Messaging",
+        company: "Chicago Trading Company",
+        companyLink: "https://www.chicagotrading.com/",
+        location: "Chicago, IL",
+        description:
+            "Built Jenkins pipelines to send critical warnings to users and used Java and Splunk to monitor API versions across firmwide applications. Completed options theory and quantitative trading coursework and built a trading simulator.",
+        startDate: "2024-06-01",
+        endDate: "2024-08-31",
+        imagePath: "/logos/ctc.jpg",
+    },
+    {
+        title: "Software Engineer",
+        company: "Lua Legal",
+        companyLink: "https://lualegal.ai/",
+        location: "Boston, MA",
+        description:
+            "Built the first go-to-market version of Lua's legal intake and meeting platform. Developed voice AI workflows, speaker diarization, transcript classification, and note-taking with FastAPI, OpenAI and Gemini models, and Vapi. Owned the Next.js and Tailwind UI, Railway deployment, Logfire observability, feature planning, and investor demos.",
+        startDate: "2025-05-01",
+        endDate: "2025-08-31",
+        imagePath: "/logos/lua.svg",
     },
     {
         title: "Head Graduate Teaching Assistant",
@@ -134,7 +161,7 @@ export const experiences = [
         companyLink: "https://www.fremontdebateacademy.org",
         location: "Fremont, CA",
         description:
-            "I’m currently training teachers in standardized debate curriculum to bring speech and debate to the classroom — most recently in middle schools in Northern California! Previously, I implemented and mapped 20+ curriculum targets in accordance with 100+ Common Core State Standards. I also introduced Middle School Public Debate curriculum to teachers and instructors nationwide to offer debate as a formal course in elementary/middle schools, while also helping develop proposal to introduce comprehensive debate curriculum to CA school districts.",
+            "Trained teachers to bring standardized speech and debate curriculum into classrooms, including middle schools in Northern California. Mapped 20+ curriculum targets to 100+ Common Core State Standards and helped develop proposals for California school districts.",
         startDate: "2020-08-01",
         endDate: "2025-05-01",
         imagePath: "/logos/fda.png",
@@ -240,18 +267,6 @@ export const skills = [
         title: "Java",
     },
     {
-        icon: Html5Original,
-        title: "HTML",
-    },
-    {
-        icon: Css3Original,
-        title: "CSS",
-    },
-    {
-        icon: JavascriptOriginal,
-        title: "JavaScript",
-    },
-    {
         icon: ReactOriginal,
         title: "React",
     },
@@ -268,6 +283,10 @@ export const skills = [
         title: "PostgreSQL",
     },
     {
+        icon: MicrosoftsqlserverOriginal,
+        title: "Microsoft SQL Server",
+    },
+    {
         icon: DjangoPlain,
         title: "Django",
     },
@@ -276,20 +295,40 @@ export const skills = [
         title: "FastAPI",
     },
     {
-        icon: PycharmOriginal,
-        title: "PyCharm",
+        icon: SpringOriginal,
+        title: "Spring",
     },
     {
-        icon: IntellijOriginal,
-        title: "IntelliJ",
+        icon: KubernetesOriginal,
+        title: "Kubernetes",
+    },
+    {
+        icon: RedhatOriginal,
+        title: "OpenShift",
+    },
+    {
+        icon: RancherOriginal,
+        title: "RKE2",
+    },
+    {
+        icon: TerraformOriginal,
+        title: "Terraform",
+    },
+    {
+        icon: VaultOriginal,
+        title: "HashiCorp Vault",
+    },
+    {
+        icon: GitlabOriginal,
+        title: "GitLab CI/CD",
+    },
+    {
+        icon: JenkinsOriginal,
+        title: "Jenkins",
     },
     {
         icon: SupabaseOriginal,
         title: "Supabase",
-    },
-    {
-        icon: AnacondaOriginal,
-        title: "Anaconda",
     },
     {
         icon: GitOriginal,
