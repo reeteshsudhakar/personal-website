@@ -15,7 +15,7 @@
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{1em}
 % Typography and spacing
-\AtBeginDocument{\raggedright\fontsize{9}{10.8}\selectfont}
+\AtBeginDocument{\raggedright\fontsize{9.2}{11.1}\selectfont}
 \setlist[itemize]{leftmargin=1.35em,labelsep=0.55em,topsep=0pt,partopsep=0pt,
     itemsep=0.7pt,parsep=0pt,label=\textbullet}
 
@@ -26,11 +26,11 @@
 \newcommand{\separator}{\hspace{0.45em}\textbar\hspace{0.45em}}
 
 \newcommand{\heading}[1]{%
-    \par\vspace{7pt}%
+    \par\vspace{9pt}%
     {\bfseries\fontsize{11}{12}\selectfont%
     \textls[95]{\MakeUppercase{#1}}\par\vspace{2pt}\hrule height 0.5pt}}
 \newcommand{\entry}[2]{%
-    \par\vspace{4pt}{\fontsize{11}{12}\selectfont\bfseries #1\hfill
+    \par\vspace{6pt}{\fontsize{11}{12}\selectfont\bfseries #1\hfill
     {\normalfont\fontsize{9.5}{11}\selectfont #2}\par}}
-\newcommand{\role}[2]{\par\addvspace{1.5pt}\textit{#1}\hfill #2\par\vspace{1pt}}
+\newcommand{\role}[2]{\par\addvspace{2pt}\textit{#1}\hfill #2\par\vspace{1pt}}
 \newcommand{\skill}[2]{\par\vspace{2pt}{\bfseries #1:} #2\par}

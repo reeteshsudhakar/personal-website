@@ -292,14 +292,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .experience-disclosure::details-content {
-        display: grid;
-        grid-template-rows: 0fr;
-        transition: grid-template-rows 400ms ease, content-visibility 400ms allow-discrete;
+    .experience-disclosure[data-state="open"] {
+        animation: experience-open 400ms ease;
     }
 
-    .experience-disclosure[open]::details-content {
-        grid-template-rows: 1fr;
+    .experience-disclosure[data-state="closed"] {
+        animation: experience-close 400ms ease;
     }
 
     .arrive {
@@ -313,6 +311,16 @@
             animation-range: entry 0% entry 24%;
         }
     }
+}
+
+@keyframes experience-open {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes experience-close {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
