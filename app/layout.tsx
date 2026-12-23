@@ -5,6 +5,8 @@ import { ThemeProvider } from "next-themes";
 import AppWrapper from "@/components/AppWrapper/AppWrapper";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const bodyFont = Plus_Jakarta_Sans({
     subsets: ["latin"],
@@ -66,6 +68,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
                     <TooltipProvider>
                         <AppWrapper>{children}</AppWrapper>
+                        <Analytics />
+                        <SpeedInsights />
                     </TooltipProvider>
                 </ThemeProvider>
             </body>
