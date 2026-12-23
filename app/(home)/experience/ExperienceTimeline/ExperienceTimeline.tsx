@@ -41,19 +41,21 @@ export default function ExperienceTimeline() {
                                 className="size-5 shrink-0 group-open:rotate-45 motion-safe:transition-transform"
                             />
                         </summary>
-                        <div className="max-w-3xl space-y-4 pb-7 leading-7 md:ml-[4.5rem]">
-                            <p>{exp.description}</p>
-                            <div className="flex flex-wrap items-center gap-x-6 text-sm">
-                                <a
-                                    href={exp.companyLink}
-                                    className="portfolio-link"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    {exp.company}
-                                    <ArrowUpRight size={15} />
-                                </a>
-                                <span className="text-muted-foreground">{exp.location}</span>
+                        <div className="min-h-0 overflow-hidden">
+                            <div className="max-w-3xl space-y-4 pb-7 leading-7 md:ml-[4.5rem]">
+                                <p>{exp.description}</p>
+                                <div className="flex flex-wrap items-center gap-x-6 text-sm">
+                                    <a
+                                        href={exp.companyLink}
+                                        className="portfolio-link"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        {exp.company}
+                                        <ArrowUpRight size={15} />
+                                    </a>
+                                    <span className="text-muted-foreground">{exp.location}</span>
+                                </div>
                             </div>
                         </div>
                     </details>

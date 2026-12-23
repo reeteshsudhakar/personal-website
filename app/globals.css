@@ -292,18 +292,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .experience-disclosure {
-        interpolate-size: allow-keywords;
-    }
-
     .experience-disclosure::details-content {
-        block-size: 0;
-        overflow: hidden;
-        transition: block-size 400ms ease, content-visibility 400ms allow-discrete;
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 400ms ease, content-visibility 400ms allow-discrete;
     }
 
     .experience-disclosure[open]::details-content {
-        block-size: auto;
+        grid-template-rows: 1fr;
     }
 
     .arrive {
