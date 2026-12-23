@@ -14,7 +14,7 @@ export default function ExperienceTimeline() {
             </div>
             <div className="divide-y border-y">
                 {sortExperiencesByDate(experiences).map((exp) => (
-                    <details className="group" key={exp.company + exp.startDate + exp.title}>
+                    <details className="group experience-disclosure" key={exp.company + exp.startDate + exp.title}>
                         <summary className="flex cursor-pointer list-none items-center gap-4 py-6 md:gap-6 [&::-webkit-details-marker]:hidden">
                             <Image
                                 src={exp.imagePath}
@@ -41,7 +41,7 @@ export default function ExperienceTimeline() {
                                 className="size-5 shrink-0 group-open:rotate-45 motion-safe:transition-transform"
                             />
                         </summary>
-                        <div className="arrive max-w-3xl space-y-4 pb-7 leading-7 md:ml-[4.5rem]">
+                        <div className="max-w-3xl space-y-4 pb-7 leading-7 md:ml-[4.5rem]">
                             <p>{exp.description}</p>
                             <div className="flex flex-wrap items-center gap-x-6 text-sm">
                                 <a

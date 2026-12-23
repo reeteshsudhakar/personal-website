@@ -292,6 +292,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .experience-disclosure {
+        interpolate-size: allow-keywords;
+    }
+
+    .experience-disclosure::details-content {
+        block-size: 0;
+        overflow: hidden;
+        transition: block-size 400ms ease, content-visibility 400ms allow-discrete;
+    }
+
+    .experience-disclosure[open]::details-content {
+        block-size: auto;
+    }
+
     .arrive {
         animation: arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
     }
