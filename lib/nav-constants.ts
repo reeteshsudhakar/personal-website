@@ -5,6 +5,7 @@ import {
     IconBrandLinkedin,
     IconBrandNextjs,
     IconCertificate,
+    IconClock,
     IconFile,
     IconForms,
     IconMoneybag,
@@ -74,6 +75,11 @@ export const navbarSection1Items = {
         },
     ],
     Random: [
+        {
+            label: "Time",
+            icon: IconClock,
+            href: "/time",
+        },
         {
             label: "Election Viz",
             icon: IconSlideshow,
