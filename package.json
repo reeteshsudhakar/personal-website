@@ -60,15 +60,15 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@j178/prek": "0.6.1",
+    "@j178/prek": "0.6.2",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "eslint": "^10.17.0",
-    "eslint-config-next": "^16.5.1",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.35",
-    "prettier": "^3.10.2",
-    "rust-just": "1.59.0",
-    "stylelint": "^18.2.0",
+    "prettier": "^3.10.3",
+    "rust-just": "1.60.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-standard-scss": "^18.0.0",
     "typescript": "6.0.3"
   }
